@@ -1,0 +1,38 @@
+/*
+ * src/css/MouseClickAnimation.css
+ * Overlay styling for animated pointer guidance on Yated page.
+ */
+/* .mouse-click-animation-container: full-screen overlay for pointer animation. */
+.mouse-click-animation-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* .pointer-wrapper: animated pointer position/transform holder. */
+.pointer-wrapper {
+  position: absolute;
+  width: clamp(38px, 2.7vw, 64px);
+  height: clamp(38px, 2.7vw, 64px);
+  transform: translateX(-50%);
+  opacity: 0;
+  will-change: top, left, transform, opacity;
+}
+
+/* .pointer-image: pointer graphic element. */
+.pointer-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.28));
+}
+
+/* .click-shadow: optional click glow/shadow layer. */
+.click-shadow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}

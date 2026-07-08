@@ -1,0 +1,24 @@
+{
+  "title": "יצירת קשר",
+  "description": "נשמח לשמוע מכם! אנא מלאו את הפרטים שלכם ונחזור אליכם בהקדם.",
+  "labels": {
+    "name": "שם מלא",
+    "phone": "טלפון (לא חובה)",
+    "subject": "נושא",
+    "message": "הודעה"
+  },
+  "placeholders": {
+    "name": "",
+    "phone": "",
+    "subject": "",
+    "message": ""
+  },
+  "buttons": {
+    "submit": "שליחת אימייל"
+  },
+  "loadingModel": "טוען מודל...",
+  "fixedSubjectPrefix": "פנייה מאתר היחידה - ",
+  "emailRecipient": "info@example.com",
+  "credit": "© אתר זה תוכנן ופותח על ידי עוז טאובס",
+  "logoModelUrl": "@links.txt:assets.models.yated_logo"
+}

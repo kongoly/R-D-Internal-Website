@@ -1,0 +1,40 @@
+/*
+ * src/css/BackgroundSlideshow.css
+ * Global full-screen background image layer.
+ * Key behavior: fixed viewport coverage + subtle overlay for text readability.
+ */
+/* .background-slideshow: full-screen background layer behind the app. */
+.background-slideshow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.background-slideshow img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* pseudo-element: .background-slideshow::after decorative/overlay layer after content. */
+.background-slideshow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 113, 227, 0.16) 0%, rgba(0, 113, 227, 0.08) 40%, rgba(0, 113, 227, 0.02) 80%, rgba(0, 113, 227, 0) 100%);
+  z-index: 4;
+}

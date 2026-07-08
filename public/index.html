@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!--
+  public/index.html
+  Entry point served by SharePoint and Create React App. The inline bootstrapper
+  reads links.txt at runtime to populate window.APP_LINKS so every asset path
+  (favicon, fonts, manifest, GLB models, etc.) works both on localhost and when
+  hosted in a SharePoint document library.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Yated 382 site" />
+    <title>Yated 382</title>
+
+    <!--
+      Runtime loader: fetches links.txt, normalizes SharePoint-safe paths,
+      computes a base prefix for non-localhost deployments, and injects the
+      favicon, manifest, and dynamic font-face before React mounts.
+    -->
+    <script>
+      (async function bootstrapConfig() {
+        // Remove leading ./ or / from relative paths served by SharePoint.
+        const stripLeading = (value) =>
+          typeof value === 'string'
+            ? value.trim().replace(/^\.\/+/, '').replace(/^\/+/, '')
+            : value;
+
+        // Guarantee the SharePoint base prefix ends with a slash.
+        const ensureTrailingSlash = (value) =>
+          value && !value.endsWith('/') ? `${value}/` : value;
+
+        try {
+          const response = await fetch('./data/links.txt', { cache: 'no-store' });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const rawConfig = await response.json();
+          const assets = rawConfig.assets || {};
+          const categories = ['products', 'models', 'videos', 'backgrounds', 'fonts'];
+
+          categories.forEach((category) => {
+            if (!assets[category]) return;
+            Object.keys(assets[category]).forEach((key) => {
+              const value = assets[category][key];
+              if (typeof value === 'string' && !/^(?:[a-z]+:)?\/\//i.test(value) && !value.startsWith('data:')) {
+                assets[category][key] = stripLeading(value);
+              }
+            });
+          });
+
+          if (rawConfig.manifest) {
+            rawConfig.manifest = stripLeading(rawConfig.manifest);
+          }
+          if (rawConfig.assets?.favicon) {
+            rawConfig.assets.favicon = stripLeading(rawConfig.assets.favicon);
+          }
+          if (rawConfig.favicon) {
+            rawConfig.favicon = stripLeading(rawConfig.favicon);
+          }
+
+          const hostname = window.location.hostname;
+          const isLocalhost = ['localhost', '127.0.0.1'].includes(hostname) || hostname.endsWith('.localhost');
+          let base = '';
+          if (!isLocalhost) {
+            const candidate = stripLeading(rawConfig.SP_starting || rawConfig.starting || '');
+            base = ensureTrailingSlash(candidate);
+          }
+
+          window.APP_LINKS = {
+            ...(window.APP_LINKS || {}),
+            ...rawConfig,
+            assets: {
+              ...(((window.APP_LINKS && window.APP_LINKS.assets) || {})),
+              ...assets
+            },
+            starting: base || '',
+            SP_starting: base || ''
+          };
+
+          const basePrefix = base || './';
+
+          const faviconPath =
+            window.APP_LINKS.assets?.backgrounds?.yated_logo ||
+            window.APP_LINKS.assets?.favicon ||
+            window.APP_LINKS.favicon ||
+            'yated_logo.png';
+          if (faviconPath) {
+            const linkFav = document.createElement('link');
+            linkFav.rel = 'icon';
+            linkFav.href = basePrefix + stripLeading(faviconPath);
+            document.head.appendChild(linkFav);
+          }
+
+          if (window.APP_LINKS.manifest) {
+            const existing = document.querySelector('link[rel="manifest"]');
+            if (existing) existing.remove();
+
+            const manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest';
+            manifestLink.href = basePrefix + stripLeading(window.APP_LINKS.manifest);
+            document.head.appendChild(manifestLink);
+          }
+
+          const noto = window.APP_LINKS.assets?.fonts?.noto;
+          if (noto) {
+            const style = document.createElement('style');
+            style.textContent = `@font-face{font-family:'NotoSansHebrew';src:url('${basePrefix}${stripLeading(noto)}') format('truetype');font-weight:400 700;font-style:normal;font-display:swap;} :root{--noto-font:'NotoSansHebrew','Heebo','Assistant',sans-serif;}`;
+            document.head.appendChild(style);
+          }
+        } catch (e) {
+          console.warn('links normalization failed', e);
+        }
+
+        window.addEventListener('error', (e) =>
+          console.error('Window error:', e.error || e.message)
+        );
+        window.addEventListener('unhandledrejection', (e) =>
+          console.error('Unhandled rejection:', e.reason)
+        );
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+
+    <!-- React mounts here -->
+    <div id="root"></div>
+
+  </body>
+</html>

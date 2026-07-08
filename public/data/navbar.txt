@@ -1,0 +1,20 @@
+{
+  "logoSrc": "@links.txt:assets.backgrounds.yated_logo",
+  "logoAlt": "יתד לוגו",
+  "brandText": "ית\"ד 382",
+  "brandTo": "@links.txt:routes.yated",
+  "links": [
+    {
+      "to": "@links.txt:routes.mop",
+      "label": "תהליכי מו\"פ"
+    },
+    {
+      "to": "@links.txt:routes.products",
+      "label": "מוצרים"
+    },
+    {
+      "to": "@links.txt:routes.contact",
+      "label": "דברו איתנו"
+    }
+  ]
+}

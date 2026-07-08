@@ -1,0 +1,164 @@
+/*
+ * src/css/Navbar.css
+ * Sticky floating navbar visuals and responsive adjustments.
+ */
+/* .navbar: floating top navigation shell. */
+.navbar {
+  background-color: #1e1e2f;
+  color: white;
+  padding: var(--layout-navbar-padding-y) var(--layout-navbar-padding-x);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: var(--layout-navbar-top);
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--layout-navbar-width);
+  max-width: none;
+  border-radius: var(--layout-navbar-radius);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  z-index: 1000;
+  font-family: 'Inter', sans-serif;
+  direction: rtl;
+}
+
+/* .brand-title: logo + brand text group. */
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 0.417vw;
+  font-size: 1.25vw;
+  font-weight: 700;
+  color: #1d1d1f;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+/* state: .brand-title:hover hover interaction style. */
+.brand-title:hover {
+  cursor: pointer;
+}
+
+.brand-text {
+  position: relative;
+  display: inline-block;
+  transition: color 0.2s ease;
+}
+
+.brand-text::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  bottom: -7px;
+  height: 2px;
+  border-radius: 999px;
+  background: #2f6bdc;
+  opacity: 0;
+  transform: scaleX(0.4);
+  transform-origin: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.brand-title:hover .brand-text {
+  color: #0f274f;
+}
+
+.brand-title:hover .brand-text::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* .brand-logo-box: fixed logo slot to stabilize navbar height. */
+.brand-logo-box {
+  width: 2.604vw;
+  height: 2.315vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* .brand-logo: brand image sizing/fit. */
+.brand-logo {
+  width: 4.167vw;
+  height: 4.444vh;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* .nav-links: link row container. */
+.nav-links {
+  display: flex;
+  gap: 1.667vw;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #1d1d1f;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.875vw;
+  letter-spacing: 0.01em;
+  padding: 0.926vh 0.833vw;
+  border-radius: 8px;
+  position: relative;
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 16px;
+  inset-inline-end: 16px;
+  bottom: 1px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: #2f6bdc;
+  opacity: 0;
+  transform: scaleX(0.4);
+  transform-origin: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* state: .nav-links a:hover hover interaction style. */
+.nav-links a:hover {
+  color: #0f274f;
+  background-color: rgba(47, 107, 220, 0.08);
+}
+
+.nav-links a:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.nav-links a:focus-visible {
+  outline: 2px solid #2f6bdc;
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 92vw;
+    padding: 18px 16px;
+  }
+
+  .brand-title {
+    margin-bottom: 10px;
+  }
+}

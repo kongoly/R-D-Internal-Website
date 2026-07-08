@@ -1,0 +1,111 @@
+{
+  "comment": "",
+  "SP_starting": "http://ORG/sites/yated382/app/",
+  "manifest": "manifest.json",
+  "favicon": "yated_logo.png",
+  "assets": {
+    "fonts": {
+      "noto": "assets/NotoSansHebrew.ttf"
+    },
+    "products": {
+      "rf_communication": "images/products/rf_communication.jpg",
+      "smart_power_controller": "images/products/smart_power_controller.jpg",
+      "cooling_system": "images/products/cooling_system.jpg",
+      "dac": "images/products/dac.jpg",
+      "optic_system": "images/products/optic_system.png",
+      "mar2791_main": "images/products/metaem_teina_mar2791_lesheka_matsat/IMG_E8384.JPG",
+      "mar2791_detail": "images/products/metaem_teina_mar2791_lesheka_matsat/IMG_6476.JPG",
+      "mar2716_main": "images/products/metaem_teina_mar2716_lesheka_matsat/IMG_8387.JPG",
+      "mar2716_detail1": "images/products/metaem_teina_mar2716_lesheka_matsat/IMG_8388.JPG",
+      "mar2716_detail2": "images/products/metaem_teina_mar2716_lesheka_matsat/IMG_6469.JPG",
+      "multi_channel_sensor": "images/products/multi_channel_sensor.jpg",
+      "mimo": "images/products/mimo.jpg",
+      "sync_clock_system": "images/products/sync_clock_system.png",
+      "full_ptil_mimsar": "/images/products/ptil_mimsar/full.JPG",
+      "ptil_mimsar": "images/products/ptil_mimsar/ptil2.JPG"
+    },
+    "models": {
+      "utsba_logo": "models/utsbat_tikshuv_shield.glb",
+      "yated_logo": "models/yated_logo_painted.glb"
+    },
+    "videos": {
+      "yated": "videos/yatedVideo.file"
+    },
+    "backgrounds": {
+      "wp1": "images/backgrounds/wp1.png",
+      "wp2": "images/backgrounds/wp2.png",
+      "wp3": "images/backgrounds/wp3.png",
+      "wp4": "images/backgrounds/wp4.png",
+      "wp5": "images/backgrounds/wp5.png",
+      "wp6": "images/backgrounds/wp6.png",
+      "wp7": "images/backgrounds/wp7.png",
+      "wp8": "images/backgrounds/wp8.png",
+      "wp9": "images/backgrounds/wp9.png",
+      "background": "images/backgrounds/background.png",
+      "yated_logo": "yated_logo.png",
+      "environment_hdr": "3d/venice_sunset_1k.hdr"
+    },
+    "elements": {
+      "arrow_right": "images/elements/arrow-90deg-right.svg",
+      "pointer": "images/elements/pointer.svg"
+    }
+  },
+  "routes": {
+    "home": "/",
+    "products": "/products",
+    "mop": "/mop",
+    "yated": "/yated",
+    "contact": "/contact"
+  },
+  "ui": {
+    "background": {
+      "imageAlt": "תמונת רקע"
+    },
+    "productsPage": {
+      "loading": "טוען מוצרים...",
+      "error": "שגיאה בטעינת מוצרים",
+      "searchPlaceholder": "חיפוש מוצר...",
+      "noResultsTitle": "לא נמצאו מוצרים מתאימים",
+      "noResultsDescription": "נסו לשנות את מילות החיפוש או לבחור תגיות אחרות"
+    },
+    "tagFilter": {
+      "title": "סינון לפי תגיות",
+      "clearButton": "ניקוי"
+    },
+    "productPopup": {
+      "backTitle": "חזור",
+      "backDisabledTitle": "לא זמין",
+      "backAria": "חזור",
+      "backAlt": "חזור",
+      "closeAria": "סגור",
+      "mediaRegionSuffix": "מדיה",
+      "nextMediaAria": "מדיה הבאה",
+      "prevMediaAria": "מדיה קודמת",
+      "mediaItemsAria": "רשימת מדיה",
+      "goToMediaPrefix": "מעבר למדיה",
+      "similarTitle": "מוצרים דומים",
+      "sharedTagsSuffix": "תגיות משותפות",
+      "noSimilar": "לא נמצאו מוצרים דומים."
+    },
+    "mopPage": {
+      "loading": "טוען...",
+      "error": "שגיאה בטעינת תוכן",
+      "ctaButton": "עברו למוצרי המעבדה",
+      "processTitle": "תהליך העבודה שלנו"
+    },
+    "mopSteps": {
+      "error": "אירעה שגיאה בטעינת השלבים."
+    },
+    "yatedPage": {
+      "loading": "טוען...",
+      "error": "שגיאה בטעינת תוכן"
+    },
+    "contactPage": {
+      "loading": "טוען...",
+      "error": "שגיאה בטעינת תוכן"
+    },
+    "mouse": {
+      "pointerAlt": "סמן לחיצה"
+    }
+  }
+}

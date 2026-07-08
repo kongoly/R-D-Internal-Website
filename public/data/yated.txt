@@ -1,0 +1,32 @@
+{
+  "title": "ית\"ד 382",
+  "subtitle": "יחידת תקשוב דיגיטלית הינה יחידה תחת עוצבת התקשוב של פיקוד המרכז, מהווה נדבך מרכזי בשימור רציפות התפקוד והמוכנות המבצעית במרחב",
+  "loadingModel": "טוען מודל...",
+  "ctaButton": "קראו על מעבדת המו\"פ",
+  "unitPurposeLabel": "ייעוד היחידה",
+  "unitPurposeTitle": "מטרת העל  של היחידה",
+  "unitPurposeDots": [
+    "תפקיד 1",
+    "תפקיד 2",
+    "תפקיד 3",
+    "תפקיד 4",
+    "תפקיד 5",
+    "תפקיד 6"
+  ],
+  "mouseClickAnimation": {
+    "duration": 2400,
+    "fadeDuration": 400,
+    "startDelay": 8000,
+    "loopDelay": 5000,
+    "loop": true,
+    "scaleStart": 1,
+    "scaleMid": 1,
+    "scaleClick": 0.78,
+    "scaleRebound": 0.92,
+    "scaleEnd": 1,
+    "_note": "endX and endY are now AUTO-CALCULATED based on screen resolution! The formula interpolates between reference points (3440x1440 ultrawide and 1280x1024). Check browser console for calculated positions."
+  },
+  "yatedModelUrl": "@links.txt:assets.models.yated_logo",
+  "shieldModelUrl": "@links.txt:assets.models.utsba_logo",
+  "videoSrc": "@links.txt:assets.videos.yated"
+}

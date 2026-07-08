@@ -1,0 +1,147 @@
+[
+  
+  {
+    "id": 5,
+    "name": "בקר כוח חכם למערכות אנרגיה",
+    "popupMedia": [
+      {
+        "type": "image",
+        "url": "@links.txt:smart_power_controller"
+      },
+      {
+        "type": "image",
+        "url": "@links.txt:optic_system"
+      }
+    ],
+    "shortDescription": "בקר דיגיטלי לניהול מקורות מתח מרובים.",
+    "description": "מערכת בקרה דיגיטלית לניהול והפצה חכמה של זרם חשמלי במערכות מורכבות, עם הגנה על עומסים ואופטימיזציה לצריכה.",
+    "price": 1580,
+    "tags": [
+      "בקרה",
+      "אנרגיה",
+      "חומרה",
+      "זמן אמת"
+    ],
+    "image": "@links.txt:smart_power_controller"
+  },
+  {
+    "id": 6,
+    "name": "מערכת קירור אלקטרונית אקטיבית",
+    "popupMedia": [
+      {
+        "type": "image",
+        "url": "@links.txt:cooling_system"
+      },
+      {
+        "type": "image",
+        "url": "@links.txt:optic_system"
+      }
+    ],
+    "shortDescription": "פתרון קירור אלקטרוני למעגלים צפופים.",
+    "description": "מערכת הכוללת פלטת פלטייר, חיישני טמפרטורה ובקרה אלקטרונית, המיועדת לשמירה על טמפרטורת עבודה אופטימלית לרכיבים רגישים.",
+    "price": 9800,
+    "tags": [
+      "בקרה",
+      "חיישנים",
+      "חומרה",
+      "קירור"
+    ],
+    "image": "@links.txt:cooling_system"
+  },
+  {
+    "id": 7,
+    "name": "ממיר אותות דיגיטלי-אנלוגי מהיר",
+    "popupMedia": [
+      {
+        "type": "image",
+        "url": "@links.txt:dac"
+      },
+      {
+        "type": "image",
+        "url": "@links.txt:optic_system"
+      }
+    ],
+    "shortDescription": "ממיר DAC בעל קצב דגימה גבוה.",
+    "description": "ממיר אותות המתאים ליישומים בעלי דרישות דיוק גבוהה ועבודה בתדרים גבוהים, משולב במערכות תקשורת ועיבוד אות.",
+    "price": 1340,
+    "tags": [
+      "תקשורת",
+      "חומרה",
+      "DAC",
+      "עיבוד אותות"
+    ],
+    "image": "@links.txt:dac"
+  },
+  {
+    "id": 8,
+    "name": "מערכת ניטור חיישנים מרובת ערוצים",
+    "popupMedia": [
+      {
+        "type": "image",
+        "url": "@links.txt:multi_channel_sensor"
+      },
+      {
+        "type": "image",
+        "url": "@links.txt:optic_system"
+      }
+    ],
+    "shortDescription": "מערכת לאיסוף ועיבוד נתוני חיישנים בזמן אמת.",
+    "description": "פלטפורמה לקריאת חיישנים שונים כמו טמפרטורה, לחות, לחץ ועוד, עם יכולת עיבוד מקומי ושליחה לתקשורת מרוחקת.",
+    "price": 1120,
+    "tags": [
+      "חיישנים",
+      "בקרה",
+      "זמן אמת",
+      "תקשורת"
+    ],
+    "image": "@links.txt:multi_channel_sensor"
+  },
+  {
+    "id": 9,
+    "name": "רכיב אנטנת MIMO קומפקטית",
+    "popupMedia": [
+      {
+        "type": "image",
+        "url": "@links.txt:mimo"
+      },
+      {
+        "type": "image",
+        "url": "@links.txt:optic_system"
+      }
+    ],
+    "shortDescription": "אנטנה מרובת ערוצים לקליטה ושידור סימולטניים.",
+    "description": "אנטנת MIMO קטנה המתאימה להתקנים ניידים, תומכת בתקשורת אלחוטית מתקדמת עם שיפור ברוחב הפס וביציבות הקישור.",
+    "price": 7200,
+    "tags": [
+      "תקשורת",
+      "חומרה",
+      "אנטנה",
+      "אלחוט"
+    ],
+    "image": "@links.txt:mimo"
+  },
+  {
+    "id": 10,
+    "name": "מערכת סנכרון שעונים מבוזרת",
+    "popupMedia": [
+      {
+        "type": "image",
+        "url": "@links.txt:sync_clock_system"
+      },
+      {
+        "type": "image",
+        "url": "@links.txt:optic_system"
+      }
+    ],
+    "shortDescription": "פתרון לתיאום זמן בין רכיבים במערכות מבוזרות.",
+    "description": "יחידת סנכרון מדויקת המתאימה לרשתות מורכבות הדורשות תיאום זמן בין מודולים שונים, מבוססת על פרוטוקול PTP.",
+    "price": 1250,
+    "tags": [
+      "זמן אמת",
+      "תקשורת",
+      "סנכרון",
+      "בקרה"
+    ],
+    "image": "@links.txt:sync_clock_system"
+  }
+]

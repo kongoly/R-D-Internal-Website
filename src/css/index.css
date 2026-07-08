@@ -1,0 +1,44 @@
+/*
+ * src/css/index.css
+ * Global base styles: font variable, body direction (RTL), and smoothing.
+ */
+:root {
+  --noto-font: 'NotoSansHebrew', 'Heebo', 'Assistant', sans-serif;
+
+  /* Baseline layout ratios (1920x1080 @ 100% zoom). */
+  --layout-navbar-width: 86vw;
+  --layout-navbar-top: 1.8519vh;
+  --layout-navbar-padding-y: 1.4815vh;
+  --layout-navbar-padding-x: 1.25vw;
+  --layout-navbar-radius: 1.25vw;
+
+  --layout-top-offset: 12vh;
+  --layout-bottom-gap: 2vh;
+  --layout-window-width: 83vw;
+  --layout-window-width-sidebar: 76vw;
+  --layout-window-padding: 1.6667vw;
+  --layout-window-padding-right: 0.4167vw;
+  --layout-window-radius: 1vw;
+  --layout-window-sidebar-padding: 1.4583vw;
+}
+
+/* 21:9-class ultrawide (includes common 2560x1080 / 3440x1440 displays). */
+:root.screen-ratio-21x9 {
+  --layout-window-width: 60vw;
+}
+
+body {
+  margin: 0;
+  font-family: var(--noto-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  
+  direction: rtl;
+  text-align: right;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+

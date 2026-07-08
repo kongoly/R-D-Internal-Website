@@ -1,0 +1,194 @@
+/*
+ * src/css/ProductPage.css
+ * Products page layout: search area, grid, empty state, and sidebar spacing.
+ */
+/* .product-container: legacy/alternate container style. */
+.product-container {
+  position: absolute;
+  top: 120px; 
+  right: 50%; 
+  transform: translateX(50%);
+  width: 96%;
+  max-height: 55em;
+  max-width: 1600px;
+  height: calc(100vh - 140px);
+  background: rgba(245, 245, 247, 0.98);
+  padding: 40px 48px;
+  border-radius: 32px;
+  border: 1px solid #e5e5ea;
+  box-shadow: 0 12px 32px 0 rgba(0, 0, 0, 0.10), 0 1.5px 4px 0 rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  font-family: 'SF Pro Display', 'Segoe UI', 'Arial', 'Helvetica Neue', Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+
+/* .product-grid: scrollable grid of product cards. */
+.product-grid {
+  overflow-y: scroll;
+  overflow-x: hidden;
+  direction: ltr;
+  display: flex;
+  flex-wrap: wrap;
+  padding-right: 12px;
+  gap: clamp(12px, 0.9vw, 16px);
+  justify-content: center;
+  align-items: flex-start;
+  flex: 1;
+  position: relative;
+}
+
+
+.product-grid.empty {
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* .product-card: grid-level card behavior overrides. */
+.product-card {
+  flex: 0 1 clamp(205px, 11.5vw, 230px);
+  max-width: clamp(205px, 11.5vw, 230px);
+  min-width: 205px;
+  box-sizing: border-box;
+  position: relative;
+  font-family: inherit;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: cardFadeIn 0.9s cubic-bezier(.4, 0, .2, 1) forwards;
+}
+
+
+/* keyframes: cardFadeIn animation timeline. */
+@keyframes cardFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* .search-bar-container: search input row container. */
+.search-bar-container {
+  padding-right: 20px;
+  height: 91px;
+}
+
+/* .search-bar: product search input. */
+.search-bar {
+  padding: 18px 28px;
+  font-size: 1.25rem;
+  border-radius: 16px;
+  border: none;
+  background: #f5f5f7;
+  margin-bottom: 32px;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: box-shadow 0.2s, border 0.2s, background 0.2s;
+  font-family: inherit;
+  text-align: center;
+}
+
+/* state: .search-bar:focus focus style for active form/control element. */
+.search-bar:focus {
+  outline: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  background: #fff;
+  border: 1.5px solid #0071e3;
+}
+
+
+/* .product-page-layout: overall products screen layout. */
+.product-page-layout {
+  --products-top-offset: var(--layout-top-offset);
+  --products-bottom-gap: var(--layout-bottom-gap);
+  --products-layout-gap: 1.25vw;
+  --products-side-padding: 1.25vw;
+  --products-sidebar-width: 14.5833vw;
+  display: flex;
+  flex-direction: row-reverse;
+  gap: var(--products-layout-gap);
+  padding: 0 var(--products-side-padding);
+  max-width: none;
+  width: 100vw;
+  margin: 0;
+  box-sizing: border-box;
+  position: relative;
+}
+
+
+/* .tag-filter-wrapper: sidebar area that hosts TagFilter. */
+.tag-filter-wrapper {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding-top: var(--products-top-offset);
+  padding-bottom: var(--products-bottom-gap);
+  width: var(--products-sidebar-width);
+  flex: 0 0 var(--products-sidebar-width);
+  box-sizing: border-box;
+}
+
+
+/* .products-content-wrapper: main content column wrapper. */
+.products-content-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* .no-products-wrapper: empty-state alignment helper. */
+.no-products-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+
+/* .no-products-message: empty-state card text styling. */
+.no-products-message {
+  text-align: center;
+  padding: 32px 48px;
+  background: rgba(245, 245, 247, 0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  max-width: 600px;
+  animation: cardFadeIn 0.8s cubic-bezier(.4, 0, .2, 1) forwards;
+
+}
+
+.no-products-message h2 {
+  margin: 0 0 12px 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+
+.no-products-message p {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #6e6e73;
+}
+
+/* .no-products-window-wrapper: centered empty-state window area. */
+.no-products-window-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  transform: translateY(-60px)
+
+}

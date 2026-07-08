@@ -1,0 +1,15 @@
+POST-PROMPT PROJECT INSTRUCTIONS
+
+If you are reading this file, it means I already reviewed the latest prompts/changes and approved them as part of the project baseline.
+
+Important context:
+I attach/reference this file only after a group of prompts is completed successfully and accepted.
+This is not a start-of-task instruction file.
+
+When this file is referenced in a prompt, follow these rules:
+
+1. Update `website_structure_expanded`.
+Add or revise only the relevant information, and write it clearly in plain, non-technical language.
+
+2. Keep code comments aligned with code changes.
+If you modify behavior, structure, styling, or configuration in any file, update the related comments in that same file so they stay accurate.

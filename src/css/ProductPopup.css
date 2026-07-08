@@ -1,0 +1,612 @@
+/*
+ * src/css/ProductPopup.css
+ * Product modal styles: media carousel, details, similar products, animations.
+ */
+/* .product-popup: full-screen modal backdrop. */
+.product-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+
+/* .popup-content: modal window container. */
+.popup-content {
+  background-color: white;
+  padding: clamp(20px, 3vh, 40px) clamp(22px, 3.2vw, 52px);
+  border-radius: 16px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+  position: relative;
+  width: 80vw;
+  max-width: 1100px;
+  min-width: 680px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  font-family: 'SF Pro Display', 'Segoe UI', 'Arial', sans-serif;
+  height: min(90vh, 980px);
+  max-height: calc(100vh - 40px);
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+
+/* .popup-buttons-row: top row for back/close. */
+.popup-buttons-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: clamp(8px, 1.6vh, 16px);
+  box-sizing: border-box;
+}
+
+
+/* .popup-back-button: go-back button. */
+.popup-back-button,
+/* .popup-close-button: close button. */
+.popup-close-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  transition: opacity 0.12s ease;
+  user-select: none; 
+}
+
+/* state: .popup-back-button[disabled] disabled/unavailable style. */
+.popup-back-button[disabled] {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* .popup-back-icon: back arrow icon style. */
+.popup-back-icon {
+  width: 20px;
+  height: 20px;
+  transform: scaleX(-1);
+  display: block;
+}
+
+.popup-back-icon.disabled {
+  filter: grayscale(1) opacity(0.6);
+}
+
+/* .popup-close-svg: close icon strokes. */
+.popup-close-svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+
+/* .product-popup-info: main content row (media + details). */
+.product-popup-info {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 20px;
+  overflow: hidden;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+
+/* .popup-media-wrapper: media column wrapper. */
+.popup-media-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 20px;
+  box-sizing: border-box;
+}
+
+
+/* .popup-media: main media viewport. */
+.popup-media {
+  position: relative;
+  width: clamp(290px, 31vw, 390px);
+  height: clamp(210px, 31vh, 320px);
+  border-radius: 16px;
+  overflow: hidden;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+
+.popup-media.model-background {
+  background: #fafafa;
+}
+
+/* .popup-model-wrapper: 3D model viewport holder. */
+.popup-model-wrapper {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+
+.popup-media img,
+/* .popup-media-img: media image style. */
+.popup-media-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  border-radius: 12px;
+}
+
+
+
+/* .media-navigation-controls: controls row below media. */
+.media-navigation-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px; 
+  margin-top: 16px;
+  height: 40px;
+  position: relative;
+  opacity: 0;
+  animation: fadeIn 0.5s ease-out forwards;
+  animation-delay: 1.6s;
+}
+
+
+/* .media-nav-btn: next/prev button base style. */
+.media-nav-btn.circular {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 0;
+  position: relative;
+}
+
+/* state: .media-nav-btn.circular:hover hover interaction style. */
+.media-nav-btn.circular:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* state: .media-nav-btn.circular:active pressed/clicked interaction style. */
+.media-nav-btn.circular:active {
+  transform: scale(0.95);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.media-nav-btn.circular svg {
+  width: 18px;
+  height: 18px;
+  stroke: #222;
+  stroke-width: 2;
+  fill: none;
+  pointer-events: none;
+}
+
+
+/* state: .media-nav-btn.circular:focus-visible keyboard-visible focus style. */
+.media-nav-btn.circular:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
+}
+
+
+/* .media-dots: dot indicators container. */
+.media-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+/* .media-dot: single carousel dot. */
+.media-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #bbb;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  padding: 0;
+  display: inline-block;
+}
+
+/* state: .media-dot:hover hover interaction style. */
+.media-dot:hover {
+  transform: scale(1.2);
+  background: #888;
+}
+
+.media-dot.active {
+  background: #0071e3;
+  transform: scale(1.15);
+}
+
+
+/* .popup-details: text/details column. */
+.popup-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  min-height: 0;
+}
+
+/* .animated-popup-title: product title text. */
+.animated-popup-title {
+  margin-top: 0;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: #222;
+}
+
+/* .popup-tags: tag row. */
+.popup-tags {
+  margin: 12px 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* .popup-tag: single tag pill. */
+.popup-tag {
+  display: inline-block;
+  background: #eee;
+  color: #0071e3;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 0.98rem;
+}
+
+/* .animated-popup-description: description text block. */
+.animated-popup-description {
+  flex: 1 1 auto;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #555;
+  margin: 6px 0 0 0;
+  white-space: pre-line;
+  min-height: 0;
+  overflow-y: hidden;
+  overflow-x: hidden;
+  padding-inline-end: 6px;
+}
+
+/* .popup-divider: separator before similar products. */
+.popup-divider {
+  border-top: 1px solid #eee;
+  flex: 0 0 clamp(150px, 21vh, 220px);
+  min-height: 150px;
+  overflow: hidden;
+}
+
+/* .animated-popup-subtitle: similar-products subtitle. */
+.animated-popup-subtitle {
+  font-size: clamp(0.96rem, 1.6vw, 1.12rem);
+  margin-bottom: clamp(6px, 1vh, 12px);
+  opacity: 0;
+  animation: slideFromBottom 0.5s ease-out forwards;
+  animation-delay: 2s !important;
+}
+
+/* .similar-products: similar-products grid. */
+.similar-products {
+  display: flex;
+  gap: clamp(6px, 0.7vw, 12px);
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+/* .similar-product-animate: clickable similar product card. */
+.similar-product-animate {
+  margin-top: clamp(6px, 1vh, 12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(80px, 8vw, 104px);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+/* state: .similar-product-animate:hover hover interaction style. */
+.similar-product-animate:hover {
+  transform: translateY(-8px);
+}
+
+
+/* .similar-product-img-animate: similar item image. */
+.similar-product-img-animate {
+  width: 100%;
+  height: clamp(58px, 6.6vh, 80px);
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: clamp(4px, 0.6vh, 6px);
+}
+
+/* .similar-product-name-animate: similar item name. */
+.similar-product-name-animate {
+  font-size: clamp(0.78rem, 0.82vw, 0.92rem);
+  font-weight: 500;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* .similar-product-tags-animate: shared-tag counter text. */
+.similar-product-tags-animate {
+  font-size: clamp(0.66rem, 0.62vw, 0.8rem);
+  color: #888;
+  white-space: nowrap;
+}
+
+/* .similar-product-not-found-animate: fallback text when no matches. */
+.similar-product-not-found-animate {
+  color: #888;
+  font-size: 1rem;
+}
+
+
+/* .no-animation: disables entry animation after first load. */
+.no-animation * {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+/* keyframes: slideFromLeft animation timeline. */
+@keyframes slideFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* keyframes: slideFromBottom animation timeline. */
+@keyframes slideFromBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* keyframes: fadeIn animation timeline. */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.popup-media,
+.animated-popup-title,
+.animated-popup-description,
+/* .animated-popup-tag: animated tag state. */
+.animated-popup-tag,
+.animated-popup-subtitle,
+.similar-product-not-found-animate {
+  opacity: 0;
+  animation: slideFromLeft 0.5s ease-out forwards;
+}
+
+
+.product-popup-info .animated-popup-title {
+  animation-delay: 0.1s;
+}
+
+.product-popup-info .animated-popup-tag:nth-child(1) {
+  animation-delay: 0.3s;
+}
+.product-popup-info .animated-popup-tag:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.product-popup-info .animated-popup-tag:nth-child(3) {
+  animation-delay: 0.5s;
+}
+.product-popup-info .animated-popup-tag:nth-child(4) {
+  animation-delay: 0.6s;
+}
+.product-popup-info .animated-popup-tag:nth-child(5) {
+  animation-delay: 0.7s;
+}
+.product-popup-info .animated-popup-tag:nth-child(6) {
+  animation-delay: 0.8s;
+}
+.product-popup-info .animated-popup-tag:nth-child(7) {
+  animation-delay: 0.9s;
+}
+.product-popup-info .animated-popup-tag:nth-child(8) {
+  animation-delay: 1.0s;
+}
+
+.product-popup-info .animated-popup-description {
+  animation-delay: 1.1s;
+}
+
+.product-popup-info .popup-media {
+  animation-delay: 1.5s;
+}
+
+.product-popup-info .animated-popup-subtitle {
+  animation-delay: 1.8s;
+}
+
+.similar-product-not-found-animate {
+  animation-delay: 2.05s;
+}
+
+
+.similar-product-img-animate,
+.similar-product-name-animate,
+.similar-product-tags-animate {
+  opacity: 0;
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* .similar-product-animate-hover: hover wrapper for similar item. */
+.similar-product-animate-hover:nth-child(1) .similar-product-img-animate {
+  animation-delay: 2.30s;
+}
+.similar-product-animate-hover:nth-child(1) .similar-product-name-animate {
+  animation-delay: 2.32s;
+}
+.similar-product-animate-hover:nth-child(1) .similar-product-tags-animate {
+  animation-delay: 2.34s;
+}
+
+.similar-product-animate-hover:nth-child(2) .similar-product-img-animate {
+  animation-delay: 2.32s;
+}
+.similar-product-animate-hover:nth-child(2) .similar-product-name-animate {
+  animation-delay: 2.34s;
+}
+.similar-product-animate-hover:nth-child(2) .similar-product-tags-animate {
+  animation-delay: 2.36s;
+}
+
+.similar-product-animate-hover:nth-child(3) .similar-product-img-animate {
+  animation-delay: 2.34s;
+}
+.similar-product-animate-hover:nth-child(3) .similar-product-name-animate {
+  animation-delay: 2.36s;
+}
+.similar-product-animate-hover:nth-child(3) .similar-product-tags-animate {
+  animation-delay: 2.38s;
+}
+
+.similar-product-animate-hover:nth-child(4) .similar-product-img-animate {
+  animation-delay: 2.36s;
+}
+.similar-product-animate-hover:nth-child(4) .similar-product-name-animate {
+  animation-delay: 2.38s;
+}
+.similar-product-animate-hover:nth-child(4) .similar-product-tags-animate {
+  animation-delay: 2.40s;
+}
+
+.similar-product-animate-hover:nth-child(5) .similar-product-img-animate {
+  animation-delay: 2.38s;
+}
+.similar-product-animate-hover:nth-child(5) .similar-product-name-animate {
+  animation-delay: 2.40s;
+}
+.similar-product-animate-hover:nth-child(5) .similar-product-tags-animate {
+  animation-delay: 2.42s;
+}
+
+
+@media (max-width: 1100px) {
+  .popup-content {
+    max-width: 96%;
+    min-width: 640px;
+    padding: clamp(20px, 2.5vh, 30px);
+    height: min(88vh, 920px);
+  }
+  
+  .popup-media {
+    width: clamp(260px, 34vw, 310px);
+    height: clamp(200px, 27vh, 290px);
+  }
+}
+
+@media (max-width: 680px) {
+  .product-popup-info {
+    flex-direction: column-reverse;
+    gap: 16px;
+    padding: 0 8px;
+  }
+  
+  .popup-media-wrapper {
+    margin-right: 0;
+    width: 100%;
+  }
+  
+  .popup-media {
+    width: 100%;
+    height: 260px;
+    margin-right: 0;
+  }
+  
+  .popup-content {
+    min-width: auto;
+    width: 96%;
+    height: 85vh;
+    padding: 20px;
+  }
+
+  .popup-divider {
+    flex: 0 0 auto;
+    min-height: 0;
+    overflow-y: hidden;
+  }
+  
+  .similar-products {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .media-nav-btn.circular {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .media-nav-btn.circular svg {
+    width: 16px;
+    height: 16px;
+  }
+}

@@ -1,0 +1,81 @@
+/*
+ * src/css/WindowPage.css
+ * Main floating window frame sizing and responsive rules.
+ * Defines default and `window-with-sidebar` variants.
+ */
+/* .page: viewport wrapper with top spacing under navbar. */
+.page {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  padding-top: var(--layout-top-offset);
+  box-sizing: border-box;
+}
+
+.page.no-padding .window-container {
+  padding: 0;
+}
+
+/* .window-container: floating white content window. */
+.window-container {
+  width: var(--layout-window-width);
+  max-width: none;
+  height: calc(100vh - var(--layout-top-offset) - var(--layout-bottom-gap));
+  margin: 0 auto;
+  background: white;
+  padding: var(--layout-window-padding);
+  padding-right: var(--layout-window-padding-right);
+  padding-bottom: 0;
+  border-radius: var(--layout-window-radius);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  direction: rtl;
+}
+
+/* .window-scroll-area: internal scrollable section helper. */
+.window-scroll-area {
+  overflow: hidden;
+  flex-grow: 1;
+  box-sizing: border-box;
+  direction: ltr;
+}
+
+.window-container.window-with-sidebar {
+  width: var(--layout-window-width-sidebar);
+  max-width: none;
+  padding: var(--layout-window-sidebar-padding);
+  padding-right: var(--layout-window-padding-right);
+}
+
+.window-container * {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.window-container {
+  overflow-x: hidden;
+}
+
+.window-scroll-area {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .window-container {
+    width: 92vw;
+    height: calc(100vh - var(--layout-top-offset) - max(10px, var(--layout-bottom-gap)));
+    padding: 12px;
+  }
+
+  .window-container.window-with-sidebar {
+    width: 86vw;
+  }
+}
